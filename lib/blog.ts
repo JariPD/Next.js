@@ -5,6 +5,7 @@ export type Status = 'published' | 'pending' | 'rejected'
 
 export type BlogPost = {
   id: string
+  userId: string
   title: string
   slug: string
   author: string
@@ -17,6 +18,7 @@ export type BlogPost = {
 
 type PrismaPost = {
   blog_id: string
+  user_id: string
   title: string
   slug: string
   content: string
@@ -28,6 +30,7 @@ type PrismaPost = {
 function mapPost(post: PrismaPost): BlogPost {
   return {
     id: post.blog_id,
+    userId: post.user_id,
     title: post.title,
     slug: post.slug,
     author: post.user.email,
@@ -90,7 +93,7 @@ export async function createPost(data: {
   title: string
   slug: string
   content: string
-}): Promise<BlogPost> {
+}): Promise<BlogPost> { 
   const user = await prisma.user.findUnique({ where: { email: data.userEmail } })
   if (!user) throw new Error('User not found')
   const post = await prisma.blogPost.create({

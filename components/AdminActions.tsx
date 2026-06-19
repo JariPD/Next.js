@@ -4,13 +4,17 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Status } from "@/lib/blog";
 import DeletePostButton from "@/components/DeletePostButton";
+import DeleteAllByUserButton from "@/components/DeleteAllByUserButton";
 
 export default function AdminActions({
-  postId,
-  currentStatus,
+  postId, userId,
+  currentStatus, 
+    authorName
 }: {
   postId: string;
+  userId: string;
   currentStatus: Status;
+  authorName: string;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -57,6 +61,7 @@ export default function AdminActions({
           </button>
         )}
         <DeletePostButton postId={postId} />
+        <DeleteAllByUserButton userId={userId} authorName={authorName} />
       </div>
     </div>
   );

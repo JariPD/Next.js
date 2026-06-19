@@ -37,7 +37,7 @@ export default async function AdminPage() {
                   <strong style={{ fontSize: 15, color: "var(--color-text)" }}>{post.title}</strong>
                   <StatusBadge status={post.status} />
                 </div>
-                <AdminActions postId={post.id} currentStatus={post.status} />
+                <AdminActions postId={post.id} currentStatus={post.status} userId={post.userId} authorName={post.authorName}/>
               </div>
               <div style={{ display: "flex", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 13, color: "var(--color-gray-text)" }}>{post.author}</span>
